@@ -1,0 +1,61 @@
+{
+  "$comment": "Development environment configuration. Optimized for local development and debugging.",
+  "server": {
+    "port": 3000,
+    "host": "localhost"
+  },
+  "database": {
+    "uri": "mongodb://localhost:27017/myApp_dev",
+    "options": {
+      "maxPoolSize": 5,
+      "serverSelectionTimeoutMS": 5000
+    }
+  },
+  "auth": {
+    "jwtSecret": "a-not-so-secret-secret-for-development",
+    "jwtExpiration": "7d"
+  },
+  "cors": {
+    "allowedOrigins": ["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3000"]
+  },
+  "rateLimit": {
+    "windowMs": 900000,
+    "max": 1000
+  },
+  "services": {
+    "email": {
+      "provider": "nodemailer",
+      "nodemailer": {
+        "service": "gmail",
+        "auth": {
+          "user": "your-dev-email@gmail.com",
+          "pass": "your-app-password"
+        }
+      }
+    },
+    "payment": {
+      "provider": "stripe",
+      "stripe": {
+        "secretKey": "sk_test_...",
+        "publishableKey": "pk_test_..."
+      }
+    },
+    "sms": {
+      "provider": "twilio",
+      "twilio": {
+        "accountSid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "authToken": "your_auth_token",
+        "fromNumber": "+15017122661"
+      }
+    },
+    "ai": {
+      "provider": "openai",
+      "openai": {
+        "apiKey": "sk-..."
+      }
+    }
+  },
+  "logging": {
+    "level": "debug"
+  }
+}

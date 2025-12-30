@@ -1,0 +1,58 @@
+{
+  "$comment": "Test environment configuration. Optimized for automated testing suites (e.g., Jest, Mocha).",
+  "server": {
+    "port": 0,
+    "host": "localhost"
+  },
+  "database": {
+    "uri": "mongodb://localhost:27017/myApp_test",
+    "options": {
+      "maxPoolSize": 1,
+      "serverSelectionTimeoutMS": 1000
+    }
+  },
+  "auth": {
+    "jwtSecret": "test-jwt-secret",
+    "jwtExpiration": "1h"
+  },
+  "cors": {
+    "allowedOrigins": ["*"]
+  },
+  "rateLimit": {
+    "windowMs": 60000,
+    "max": 10000
+  },
+  "services": {
+    "email": {
+      "provider": "nodemailer",
+      "nodemailer": {
+        "streamTransport": true,
+        "auth": null
+      }
+    },
+    "payment": {
+      "provider": "stripe",
+      "stripe": {
+        "secretKey": "sk_test_...",
+        "publishableKey": "pk_test_..."
+      }
+    },
+    "sms": {
+      "provider": "twilio",
+      "twilio": {
+        "accountSid": "ACtest",
+        "authToken": "test",
+        "fromNumber": "+15017122661"
+      }
+    },
+    "ai": {
+      "provider": "openai",
+      "openai": {
+        "apiKey": "sk-test-key"
+      }
+    }
+  },
+  "logging": {
+    "level": "error"
+  }
+}

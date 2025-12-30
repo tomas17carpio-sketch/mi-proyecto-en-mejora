@@ -1,0 +1,31 @@
+module.exports = {
+  // The root of your source files
+  roots: ['<rootDir>/server'],
+
+  // Test file patterns
+  testMatch: [
+    '**/__tests__/**/*.+(ts|tsx|js)',
+    '**/*.(test|spec).+(ts|tsx|js)',
+  ],
+
+  // Transform files with babel (for modern JS syntax)
+  transform: {
+    '^.+\\.(ts|tsx|js)$': 'babel-jest',
+  },
+
+  // Setup file to run before all tests
+  setupFilesAfterEnv: ['<rootDir>/server/tests/setup.js'],
+
+  // Clear mocks automatically between tests
+  clearMocks: true,
+
+  // Coverage configuration
+  collectCoverage: true,
+  coverageDirectory: 'coverage',
+  coverageReporters: ['text', 'lcov', 'html'],
+  collectCoverageFrom: [
+    'server/**/*.{js,ts}',
+    '!server/**/*.d.ts',
+    '!server/tests/**',
+  ],
+};

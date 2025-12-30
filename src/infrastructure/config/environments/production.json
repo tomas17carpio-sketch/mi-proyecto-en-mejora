@@ -1,0 +1,19 @@
+{
+  "server": {
+    "port": "${PORT}"
+  },
+  "database": {
+    "uri": "${MONGODB_URI}"
+  },
+  "auth": {
+    "jwtSecret": "${JWT_SECRET}"
+  },
+  "cors": {
+    "allowedOrigins": ["https://your-production-domain.com"]
+  },
+  "services": {
+    "email": {
+      "provider": "sendgrid"
+    }
+  }
+}
